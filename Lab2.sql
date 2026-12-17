@@ -539,7 +539,7 @@ WHERE Salary * 12 > 18000;
   
 SELECT FName, LName, Salary
 FROM Employee
-WHERE Sex = 'F';   
+WHERE Sex in('F' , 'f')  ;   
 
 SELECT DeptID, DeptName
 FROM Department
