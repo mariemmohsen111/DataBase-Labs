@@ -489,3 +489,42 @@ ON fa.EmpID = e.EmpID
 INNER JOIN Flight AS f 
 ON fa.FlightNo = f.FlightNo; 
   
+  
+  select  MemberName , Sex from CrewFamilyMember 
+  where Sex = "f" and EmpID in (
+  select EmpID from Employee
+  where sex = "f" )
+  union 
+   select  MemberName , Sex from CrewFamilyMember 
+  where Sex = "m" and EmpID in (
+  select EmpID from Employee
+  where sex = "m" );
+  
+  select HoursPerWeek , FlightName from Flight f 
+  join FlightAssignment fa 
+  on  fa.FlightNo = f.FlightNo ;
+   
+   
+select max(salary) as max ,min(salary ) as min , avg(salary ) as averge ,d.DeptID , d.deptname 
+  from Employee e
+  join Department d 
+  on d.DeptID = e.DeptID
+  group by d.DeptID  , d.deptname ; 
+  
+ 
+ 
+select count(empid) as numberofemployee , d.DeptName , d.DeptID from department d join employee e
+on d.deptid = e.deptid 
+group by d.DeptID  , d.DeptName
+having avg(salary ) < (
+select avg(salary) from employee) ;
+
+SELECT d.DeptName, f.Origin, COUNT(f.FlightNo) AS FlightCount 
+FROM Department AS d 
+INNER JOIN Flight AS f 
+ON d.DeptID = f.DeptID 
+GROUP BY d.DeptName , d.DeptID , f.Origin; 
+
+ 
+ 
+ 
